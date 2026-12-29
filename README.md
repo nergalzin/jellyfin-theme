@@ -7,6 +7,8 @@ O que muda em relação ao NeutralFin:
 - fundo quase preto no lugar do cinza;
 - bibliotecas com fundo liso, sem a cor da arte vazando por trás;
 - botão de play dos cartões só com o ícone branco no centro, no lugar do círculo verde;
+- selo de assistido e contador de episódios em verde mais fechado, com contorno claro;
+- barra de progresso na base do cartão, legível em capas claras e escuras;
 - menus e janelas sólidos, sem efeito de vidro;
 - fontes e ícones embutidos: o tema não acessa a internet.
 
@@ -24,11 +26,15 @@ As artes são de teste, geradas para as capturas.
 
 ![Biblioteca de filmes](assets/filmes.webp)
 
+**Séries**, com o contador de episódios não vistos
+
+![Biblioteca de séries](assets/series.webp)
+
 **Página do filme**
 
 ![Página do filme](assets/detalhes.webp)
 
-**Botão de play**, com o mouse sobre os cartões da esquerda
+**Botão de play e barra de progresso**, com o mouse sobre os cartões da esquerda
 
 ![Botão de play nos cartões](assets/botao-play.webp)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado
+
+- Selo de assistido e contador de episódios em verde mais fechado, com contorno claro.
+- Corrigido o deslocamento para a esquerda de todos os ícones Lucide.
+- Barra de progresso legível em capas claras: trilho sólido e sombra na base do cartão.
+- Ícones dos botões do topo centralizados no círculo de destaque.
+
 ## 0.2.0
 
 - Tema refeito sobre o NeutralFin 1.4.0.

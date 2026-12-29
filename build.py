@@ -36,6 +36,14 @@ def lucide_font(codes):
     sub = subset.Subsetter(opts)
     sub.populate(unicodes=codes)
     sub.subset(font)
+    # O lucide.ttf declara margem esquerda 0 em todos os ícones. Como os contornos
+    # são recalculados ao salvar, sem este ajuste eles saem deslocados.
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    for name in font.getGlyphOrder():
+        glyph = glyf[name]
+        if glyph.numberOfContours:
+            glyph.recalcBounds(glyf)
+            hmtx[name] = (hmtx[name][0], glyph.xMin)
     cmap = {c + SHIFT: g for c, g in font.getBestCmap().items()}
     table = subset.ttLib.newTable("cmap")
     table.tableVersion = 0
