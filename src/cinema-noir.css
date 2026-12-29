@@ -1,0 +1,123 @@
+/* ===== Cinema Noir: ajustes sobre o NeutralFin ===== */
+
+:root {
+    --elegantFinFooterText: 'Cinema Noir, baseado em NeutralFin e ElegantFin';
+    --iconPack: lucide;
+
+    /* Fundo: mais escuro que o cinza do NeutralFin */
+    --darkerGradientPoint: #0a0a0a;
+    --darkerGradientPointAlpha: rgba(10, 10, 10, 0.88);
+    --lighterGradientPoint: #101010;
+    --lighterGradientPointAlpha: rgba(16, 16, 16, 0.9);
+    --gradientPointAlpha: rgba(10, 10, 10, 0.3);
+
+    /* Painéis sólidos, sem efeito de vidro */
+    --headerColor: #171717;
+    --drawerColor: #141414;
+    --selectorBackgroundColor: #262626;
+    --selectorBackgroundColorAlpha: #1c1c1c;
+    --tableBodyColor: #141414;
+    --borderColor: #333;
+    --darkerBorderColor: #262626;
+    --blurSmallest: none;
+    --blurDefault: none;
+    --blurLarge: none;
+
+    --headerColorGradient: linear-gradient(180deg, rgba(10, 10, 10, 0.95) 30%, 55%, transparent 90%);
+    --headerColorGradientAlt: linear-gradient(180deg, rgba(10, 10, 10, 0.95), 70%, transparent);
+}
+
+/* Página do filme: a arte aparece inteira e termina no fundo escuro */
+.layout-desktop .backgroundContainer.withBackdrop {
+    background: linear-gradient(0deg, var(--darkerGradientPoint) 12%, 50%, rgba(10, 10, 10, 0.2));
+}
+
+/* Home e bibliotecas: fundo escuro liso, sem a cor do backdrop vazando */
+.withSectionTabs .backgroundContainer.withBackdrop,
+.layout-mobile .withSectionTabs .backgroundContainer.withBackdrop {
+    background: var(--darkerGradientPoint);
+    opacity: 1;
+}
+
+/* Ícones que o NeutralFin escreve por nome (ligaduras do Material Symbols) */
+.overview-expand.emby-button:after { content: lucide(e071); }
+.noHomeButtonHeader .emby-tab-button[data-index='0']:before { content: lucide(e0f9); }
+.noHomeButtonHeader .emby-tab-button[data-index='1']:before { content: lucide(e0f6); }
+.sectionTitleTextButton > .chevron_right::before { content: lucide(e07e); }
+div[data-type='Book'] .play_arrow:before,
+.mainDetailButtons:has(.detailButton[data-type='Book']) .btnPlay .material-icons.play_arrow:before { content: lucide(e063); }
+div[data-type='Photo'] .play_arrow:before { content: lucide(e0fa); }
+div[data-type='PhotoAlbum'] .play_arrow:before { content: lucide(e5c9); }
+.material-icons.filter_alt::before { content: lucide(e0e0); }
+
+/* Cartão de login: neutro e sólido (o original é azulado) */
+#loginPage .padded-left.padded-right.padded-bottom-page { background: var(--drawerColor); }
+
+/* Botão de play dos cartões: só o ícone branco, no centro (era um círculo verde) */
+:root {
+    --btnMiniPlayColor: transparent;
+    --btnMiniPlayBorderColor: transparent;
+    /* O NeutralFin deriva esta borda da cor do botão pequeno */
+    --btnPlayBorderColor: transparent;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary,
+.listItemImageButton {
+    border: 0;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    margin: 0;
+    font-size: 125%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+/* Na lista de episódios o ícone fica sempre visível, sem capa escurecida */
+.listItemImageButton {
+    font-size: 150%;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.8);
+}
+
+/* Escurece a capa, menos a base, para a barra de progresso continuar legível */
+.layout-desktop .card:hover .cardOverlayContainer {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.1) 8%, rgba(0, 0, 0, 0.55) 35%);
+}
+
+.layout-desktop .card .cardOverlayButton-br {
+    bottom: 1.7em;
+}
+
+/* Barra de progresso na base do cartão, sem o botão por cima */
+.card .innerCardFooter:has(> .itemProgressBar) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+}
+
+.card .innerCardFooter > .itemProgressBar:not(.backgroundProgress):not(.playbackProgress):not(.transcodingProgress) {
+    position: absolute;
+    inset: auto 12px 10px;
+    width: auto;
+    height: 4px;
+    margin: 0;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.55) !important;
+}
+
+.card .itemProgressBarForeground {
+    border-radius: 4px;
+    opacity: 1;
+    background: #fff;
+}
